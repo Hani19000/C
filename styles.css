@@ -1,0 +1,295 @@
+:root {
+  --wine: #3b0a1f;
+  --rose: #e0245e;
+  --blush: #ffc2d4;
+  --paper: #fff3f5;
+  --gold: #f2c46d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 50% 30%, #8e1243, var(--wine) 70%) fixed,
+    var(--wine);
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem
+    max(1.25rem, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+/* Cœur dessiné en CSS, qui bat */
+.heart {
+  --s: clamp(3rem, 12vmin, 5rem);
+  width: var(--s);
+  height: var(--s);
+  background: var(--rose);
+  position: relative;
+  transform: rotate(-45deg) scale(0.8);
+  margin-bottom: calc(var(--s) * 0.5);
+  animation: beat 1.4s ease-in-out infinite;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+}
+.heart::before {
+  top: -50%;
+  left: 0;
+}
+.heart::after {
+  top: 0;
+  left: 50%;
+}
+
+@keyframes beat {
+  15% {
+    transform: rotate(-45deg) scale(0.95);
+  }
+  30% {
+    transform: rotate(-45deg) scale(0.8);
+  }
+}
+
+.name {
+  font-family: "Parisienne", cursive;
+  font-size: clamp(2.8rem, 15vw, 5.5rem);
+  color: var(--blush);
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(2rem, 9vw, 4rem);
+  line-height: 1.1;
+}
+
+.answers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 11rem; /* place pour que le Oui grandisse */
+  margin-top: 1rem;
+}
+.slot {
+  display: inline-block;
+  width: 7rem;
+  height: 3.5rem;
+}
+
+button {
+  width: 7rem;
+  height: 3.5rem;
+  border-radius: 99px;
+  border: 2px solid var(--blush);
+  font:
+    700 1.5rem "Cormorant Garamond",
+    Georgia,
+    serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+#yes {
+  background: var(--rose);
+  color: #fff;
+  box-shadow: 0 0 30px rgba(224, 36, 94, 0.7);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#no {
+  background: var(--wine);
+  color: var(--blush);
+}
+#no.runaway {
+  position: fixed;
+  z-index: 5;
+  transition:
+    left 0.2s ease-out,
+    top 0.2s ease-out;
+}
+
+.letter {
+  width: min(100%, 36rem);
+  padding: clamp(1.5rem, 7vw, 3rem);
+  background: var(--paper);
+  color: var(--wine);
+  border-radius: 6px;
+  border-top: 8px solid var(--rose);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+  line-height: 1.6;
+  text-align: left;
+  outline: none;
+  transform-origin: top center;
+  animation: unfold 1.2s ease-out both;
+}
+.letter h2,
+.sign {
+  font-family: "Parisienne", cursive;
+  color: var(--rose);
+  font-weight: 400;
+}
+.letter h2 {
+  font-size: clamp(2rem, 9vw, 2.8rem);
+  text-align: center;
+  line-height: 1.3;
+}
+.letter p {
+  margin-top: 1rem;
+}
+.letter .sign {
+  font-size: 2.2rem;
+  text-align: right;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-75deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#petals span {
+  position: absolute;
+  top: -2rem;
+  color: var(--blush);
+  opacity: 0.55;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translate(3rem, 110vh) rotate(360deg);
+  }
+}
+
+/* Téléphone en mode paysage */
+@media (max-height: 500px) {
+  .heart {
+    display: none;
+  }
+  .name {
+    font-size: 2.2rem;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  .answers {
+    min-height: 8rem;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart,
+  .letter,
+  #petals span {
+    animation: none;
+  }
+  #petals {
+    display: none;
+  }
+}
+
+/* Lettre en pages à faire glisser */
+.pages {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.pages::-webkit-scrollbar {
+  display: none;
+}
+.pages:focus-visible {
+  outline: 2px solid var(--rose);
+}
+.page {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0.25rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+.pager button {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: none;
+  color: var(--rose);
+  border-color: var(--rose);
+}
+.pager button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.dots {
+  display: flex;
+  gap: 0.5rem;
+}
+.dots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--blush);
+}
+.dots span.active {
+  background: var(--rose);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pages {
+    scroll-behavior: auto;
+  }
+}

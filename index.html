@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#3b0a1f" />
+    <title>Pour Chainese ❤</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Parisienne&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="petals" aria-hidden="true"></div>
+
+    <main id="question" class="screen">
+      <div class="heart" aria-hidden="true"></div>
+      <p class="name">Chainese,</p>
+      <h1>veux-tu m’épouser ?</h1>
+      <div class="answers">
+        <button id="yes" type="button">Oui</button>
+        <span class="slot"><button id="no" type="button">Non</button></span>
+      </div>
+    </main>
+
+    <main id="love" class="screen" hidden>
+      <article class="letter" tabindex="-1">
+        <h2>Mon amour, Chainese</h2>
+
+        <div class="pages" tabindex="0" aria-label="Lettre, à faire glisser">
+          <section class="page">
+            <p>
+              Je t’aime. Je t’aime pour tout ce que tu es, pour tout ce que tu
+              m’apportes, et pour tout ce que nous sommes ensemble. Je t’aime
+              pour ton sourire, pour ton humour, pour ta tendresse, pour ton
+              intelligence, pour tes ambitions, et pour la façon dont tu me
+              regardes.
+            </p>
+          </section>
+          <section class="page">
+            <p>
+              En seulement deux mois, tu as changé ma vie. Tu m’as fait
+              découvrir un amour que je n’avais jamais connu, nous avons vécu
+              des moments incroyables, et je sais que ce n’est que le début de
+              notre histoire.
+            </p>
+          </section>
+          <section class="page">
+            <p>
+              Je serai là dans les meilleurs moments comme dans les plus
+              difficiles. Je serai là pour te soutenir, pour t’encourager, et
+              pour t’aimer. Quand tout va mal, je serai là pour t’aider à
+              affronter les tempêtes, et quand tout va bien, je serai là pour
+              partager ta joie et ton bonheur.
+            </p>
+          </section>
+          <section class="page">
+            <p>
+              Je veux construire avec toi un chez-nous, des souvenirs, des
+              projets un peu fous, et vieillir en te tenant la main.
+            </p>
+            <p>Je t’aime, aujourd’hui et pour tous les jours qui viennent.</p>
+            <p class="sign">Hani</p>
+          </section>
+        </div>
+
+        <nav class="pager" aria-label="Pages de la lettre">
+          <button type="button" class="prev" aria-label="Page précédente">
+            ‹
+          </button>
+          <div class="dots" aria-hidden="true"></div>
+          <button type="button" class="next" aria-label="Page suivante">
+            ›
+          </button>
+        </nav>
+      </article>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
